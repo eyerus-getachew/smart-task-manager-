@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Task Manager</title>
+ <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="app-title">Smart Task Manager</h1>
+  </header>
+
+  <main class="app-main">
+    <section class="task-manager-container" id="task-manager">
+      <div class="task-input-wrapper">
+        <label for="task-input" class="visually-hidden">Enter a new task</label>
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="Enter a new task"
+          aria-label="New task"
+        />
+        <button
+          type="button"
+          id="add-task-btn"
+          class="add-task-button"
+          aria-label="Add task"
+        >
+          Add Task
+        </button>
+      </div>
+
+      <section class="task-filters" aria-label="Task filters">
+        <button
+          type="button"
+          class="filter-button"
+          id="filter-all"
+          data-filter="all"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          class="filter-button"
+          id="filter-active"
+          data-filter="active"
+        >
+          Active
+        </button>
+        <button
+          type="button"
+          class="filter-button"
+          id="filter-completed"
+          data-filter="completed"
+        >
+          Completed
+        </button>
+      </section>
+
+      <section class="task-list-section" aria-label="Task list">
+        <ul class="task-list" id="task-list">
+          <li class="task-item" data-status="active">
+            <input
+              type="checkbox"
+              class="task-checkbox"
+              id="task-1"
+              aria-label="Mark task as completed"
+            />
+            <label for="task-1" class="task-text">
+              Sample task
+            </label>
+            <button
+              type="button"
+              class="delete-task-button"
+              aria-label="Delete task"
+            >
+              ✕
+            </button>
+          </li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p class="footer-text">© Smart Task Manager</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+:root {
+  --bg-color: #f5f6f8;
+  --card-bg: #ffffff;
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+  --accent-color: #6366f1;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --danger-color: #ef4444;
+  --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.1);
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.35s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Inter, Poppins, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 16px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+#app-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.task-manager-container {
+  background-color: var(--card-bg);
+  max-width: 480px;
+  width: 100%;
+  padding: 28px 24px 24px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#task-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  font-size: 0.95rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#task-input::placeholder {
+  color: var(--text-secondary);
+}
+
+#task-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+#add-task-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: none;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#add-task-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+#add-task-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+  opacity: 0;
+  animation: fadeIn 0.4s forwards;
+}
+
+.task-item:hover {
+  transform: translateY(-3px) rotate(-0.5deg);
+  box-shadow: var(--shadow-hover);
+}
+
+.task-text {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transition: color var(--transition-fast), opacity var(--transition-fast), text-decoration var(--transition-fast);
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  opacity: 0.55;
+  color: var(--text-secondary);
+}
+
+.task-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.delete-task-button {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.delete-task-button:hover {
+  color: var(--danger-color);
+  transform: scale(1.1);
+}
+
+.filter-button {
+  padding: 6px 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.filter-button:hover {
+  background-color: rgba(99, 102, 241, 0.08);
+  color: var(--accent-color);
+}
+
+.active-filter {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-color: var(--accent-color);
+}
+
+.task-item.empty-state {
+  justify-content: center;
+  font-style: italic;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.app-footer p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@media(max-width: 480px) {
+  .task-manager-container {
+    padding: 22px 18px;
+  }
+
+  #app-title {
+    font-size: 1.6rem;
+  }
+
+  #add-task-btn {
+    padding: 12px;
+  }
+}
+
+body.dark-mode {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+body.dark-mode .task-manager-container {
+  background-color: #374151;
+  border-color: #4b5563;
+}
+
+body.dark-mode .task-item {
+  background-color: #4b5563;
+  border-color: #6b7280;
+}
+
+body.dark-mode .task-item:hover {
+  background-color: #5b636e;
+}
+
+body.dark-mode .task-text {
+  color: #f9fafb;
+}
+
+body.dark-mode .task-item.completed .task-text {
+  color: #9ca3af;
+}
+
+body.dark-mode #task-input {
+  background-color: #4b5563;
+  border-color: #6b7280;
+  color: #f9fafb;
+}
+
+body.dark-mode #task-input::placeholder {
+  color: #9ca3af;
+}
+
+body.dark-mode #add-task-btn {
+  background-color: #6366f1;
+}
+
+body.dark-mode #add-task-btn:hover {
+  background-color: #4f46e5;
+}
+
+body.dark-mode .filter-button {
+  border-color: #6b7280;
+  color: #d1d5db;
+}
+
+body.dark-mode .filter-button:hover {
+  background-color: rgba(99, 102, 241, 0.15);
+  color: #6366f1;
+}
+
+body.dark-mode .active-filter {
+  background-color: #6366f1;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+body.dark-mode .delete-task-button {
+  color: #d1d5db;
+}
+
+body.dark-mode .delete-task-button:hover {
+  color: #f87171;
+}
+
